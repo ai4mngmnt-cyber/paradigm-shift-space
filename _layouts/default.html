@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="{{ page.lang | default: site.lang | default: 'ru' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  {% seo %}
+
+  {% if page.alternate_ru and page.alternate_en %}
+  <link rel="alternate" hreflang="ru" href="{{ page.alternate_ru | absolute_url }}">
+  <link rel="alternate" hreflang="en" href="{{ page.alternate_en | absolute_url }}">
+  {% endif %}
+
+  <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
+</head>
+
+<body>
+
+  <div class="wrapper">
+
+    <header>
+      <h1>
+        <a href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      </h1>
+
+      {% if site.description %}
+        <p>{{ site.description }}</p>
+      {% endif %}
+
+      {% if site.github.is_project_page %}
+        <p>
+          <a href="{{ site.github.repository_url }}">
+            PARADIGM SHIFT Repository
+          </a>
+        </p>
+      {% endif %}
+    </header>
+
+    <section>
+
+      {% unless page.url == "/" or page.url == "/en/" %}
+      <div class="oecumene-compact-banner">
+        <img src="{{ '/assets/images/oecumene-compact-banner.png' | relative_url }}"
+             alt="OECUMENE — AI, Thinking & Management">
+      </div>
+      {% endunless %}
+
+      {% if page.alternate_ru and page.alternate_en %}
+      <nav aria-label="Language"><a href="{{ page.alternate_ru | relative_url }}" lang="ru">Русский</a> · <a href="{{ page.alternate_en | relative_url }}" lang="en">English</a></nav>
+      {% endif %}
+
+      {{ content }}
+
+      {% if page.url == "/" or page.url == "/en/" %}
+<div class="oecumene-authorial-signature">
+  <img src="{{ '/assets/images/oecumene-hippocampus-motto.png' | relative_url }}"
+       alt="">
+</div>
+{% endif %}
+
+      {% unless page.url == "/" or page.url == "/en/" %}
+      <div class="oecumene-anchor-banner">
+        <img src="{{ '/assets/images/oecumene-anchor-banner.png' | relative_url }}"
+             alt="OECUMENE — Knowledge, Architecture, Value">
+      </div>
+      {% endunless %}
+
+      {% include oecumene-footer.html %}
+
+    </section>
+
+  </div>
+
+</body>
+</html>

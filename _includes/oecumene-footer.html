@@ -1,0 +1,38 @@
+<div class="oecumene-footer">
+  <hr>
+
+  <p>
+    <a href="{{ '/' | relative_url }}">← PARADIGM SHIFT Home</a>
+  </p>
+
+  <p>
+    <a href="{{ '/architecture-map.html' | relative_url }}">OECUMENE Architecture</a>
+  </p>
+
+  <p>
+    <a href="https://github.com/ai4mngmnt-cyber/oecumene">OECUMENE GitHub Repository</a>
+  </p>
+
+  {% if page.url contains '/en/' %}
+
+  <p>
+    🇬🇧 <a href="https://t.me/ecumenespace">Telegram EN</a>
+  </p>
+
+  <p>
+    🇷🇺 <a href="https://t.me/oecumene_space">Telegram RU</a>
+  </p>
+
+  {% else %}
+
+  <p>
+    🇷🇺 <a href="https://t.me/oecumene_space">Telegram RU</a>
+  </p>
+
+  <p>
+    🇬🇧 <a href="https://t.me/ecumenespace">Telegram EN</a>
+  </p>
+
+  {% endif %}
+
+</div>
